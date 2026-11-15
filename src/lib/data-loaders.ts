@@ -101,3 +101,12 @@ export async function fetchPublishedBlogArticles(): Promise<BlogArticleData[]> {
     publishedAt: a.published_at || null,
   }));
 }
+
+// One published realisation by slug, for the SSG route loader of /realisations/:slug
+// (15/11/2026 : the page used to fetch in useEffect, so the pre-rendered HTML only said
+// « Chargement… », with no title, H1 or canonical for Google).
+export async function fetchPublishedRealisationBySlug(slug: string): Promise<RealisationCardData | null> {
+  if (!slug) return null;
+  const all = await fetchPublishedRealisations();
+  return all.find((r) => r.slug === slug) ?? null;
+}

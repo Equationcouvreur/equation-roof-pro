@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { Link, Navigate, useParams } from "react-router-dom";
+import { Link, Navigate, useLoaderData, useParams } from "react-router-dom";
 import PageHero from "@/components/PageHero";
 import Breadcrumbs from "@/components/Breadcrumbs";
 import PhotoGallery, { GalleryImage } from "@/components/PhotoGallery";
@@ -27,13 +27,22 @@ const UUID_RE = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/
 
 const RealisationDetailPage = () => {
   const { slug: param = "" } = useParams();
-  const [data, setData] = useState<Realisation | null>(null);
+  // Pre-loaded by the route loader (SSG and client navigation). Null when the loader failed
+  // or for an old UUID link: the page then falls back to the client fetch below.
+  const loaded = (useLoaderData() as { realisation?: Realisation | null } | undefined)?.realisation ?? null;
+  const preloaded = loaded && loaded.slug === param ? loaded : null;
+  const [data, setData] = useState<Realisation | null>(preloaded);
   const [redirectTo, setRedirectTo] = useState<string | null>(null);
-  const [loading, setLoading] = useState(true);
+  const [loading, setLoading] = useState(!preloaded);
   const [notFound, setNotFound] = useState(false);
 
   useEffect(() => {
     if (!param) return;
+    if (preloaded) {
+      setData(preloaded);
+      setLoading(false);
+      return;
+    }
     (async () => {
       setLoading(true);
       const isUuid = UUID_RE.test(param);
@@ -92,7 +101,7 @@ const RealisationDetailPage = () => {
       });
       setLoading(false);
     })();
-  }, [param]);
+  }, [param, preloaded]);
 
   if (redirectTo) return <Navigate to={redirectTo} replace />;
 

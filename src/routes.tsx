@@ -4,7 +4,7 @@ import RootLayout from "./RootLayout";
 import PublicLayout from "./PublicLayout";
 import Index from "./pages/Index";
 import RouteErrorBoundary from "./components/ErrorFallback";
-import { fetchPublishedRealisations, fetchPublishedBlogArticles } from "./lib/data-loaders";
+import { fetchPublishedRealisations, fetchPublishedBlogArticles, fetchPublishedRealisationBySlug } from "./lib/data-loaders";
 
 // Wrap loaders so a transient backend failure can never bubble up as
 // "Unexpected Application Error" — the page renders with empty data instead.
@@ -61,6 +61,15 @@ export const routes: RouteRecord[] = [
           {
             path: "realisations/:slug",
             lazy: lazyDefault(() => import("./pages/RealisationDetail")),
+            // Data loaded at SSG time so the HTML Google receives holds the title, H1 and text.
+            loader: async ({ params }: { params: { slug?: string } }) => {
+              try {
+                return { realisation: await fetchPublishedRealisationBySlug(params.slug ?? "") };
+              } catch (err) {
+                console.warn("[route-loader] realisation failed, client fetch fallback:", err);
+                return { realisation: null };
+              }
+            },
           },
           {
             path: "blog",
