@@ -16,3 +16,7 @@ commité, n'est pas dans ce commit.
    (projet nvhjsaiczhjyjdoflykg), modifiable seulement par un éditeur connecté à l'admin du site (/admin) ; le code n'en
    garde qu'un repli, non servi. Rien n'a été écrit dans la base.
 Ampleur : 1 page, 131 mots, 1 lien sortant. Retour arrière : git revert f359104.
+Mise en ligne : poussé sur main le 04/12 à 15:02 (droits OK), aucun déploiement déclenché en 12 minutes (etag et
+last-modified du 23/11 inchangés sur /entreprise). La production ne se construit plus depuis main : GitHub n'enregistre plus
+de déploiement Vercel depuis le 02/06/2026, et le commit 9e55758 du 15/11 (réalisations prérendues) n'est pas en ligne non
+plus (/realisations/groupe-la-glaciere sert « Chargement… »). À redéployer depuis le compte Vercel du client.
