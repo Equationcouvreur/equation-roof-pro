@@ -134,6 +134,21 @@ const EntreprisePage = () => (
       </div>
     </section>
 
+    {/* Heures de chantier */}
+    <section className="container-main section-padding">
+      <div className="max-w-3xl mx-auto">
+        <ScrollReveal>
+          <h2 className="text-foreground mb-4">Des chantiers tracés, heure par heure</h2>
+          <p className="text-muted-foreground font-body leading-relaxed">
+            Un bailleur social, une collectivité, un syndic ou un architecte a souvent besoin de savoir combien d'heures ont été passées sur sa toiture, et quels jours. Sur nos chantiers, les heures sont saisies sur place dans Tavro, <a href="https://tavro.fr/logiciel-pointage-chantier" target="_blank" rel="noopener" className="text-primary underline hover:text-primary/90">un logiciel de pointage pour les chantiers du bâtiment</a>. Elles sont notées sur téléphone, depuis la toiture, chantier par chantier, y compris là où le réseau ne passe pas.
+          </p>
+          <p className="text-muted-foreground font-body leading-relaxed mt-4">
+            Ces heures alimentent le suivi du chantier et les comptes rendus que nous remettons au maître d'ouvrage. Vous savez ce qui a été fait et à quelle date, sans attendre la fin des travaux pour le découvrir. Après la réception, l'historique reste consultable pour le suivi post-travaux : si vous nous rappelez pour la même toiture, nous retrouvons ce qui y a été fait, et quand.
+          </p>
+        </ScrollReveal>
+      </div>
+    </section>
+
     {/* Clients */}
     <section className="bg-noir section-padding">
       <div className="container-main">
