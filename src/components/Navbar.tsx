@@ -3,6 +3,7 @@ import { Link, useLocation } from "react-router-dom";
 import { Menu, X, ChevronDown, Phone, User } from "lucide-react";
 import logoMain from "@/assets/logo-equation-main.png";
 import logoDark from "@/assets/equation-logo.png";
+import { fermetureActive } from "@/lib/fermeture";
 
 const coeurMetier = [
   { label: "Isolation Thermique", href: "/coeur-de-metier#isolation" },
@@ -63,6 +64,23 @@ const Navbar = () => {
     <>
       {/* Urgency bar */}
       <div className="bg-primary text-primary-foreground text-[11px] sm:text-sm py-1.5 fixed top-0 left-0 right-0 z-50 font-subtitle font-medium w-full overflow-hidden">
+        {fermetureActive() ? (
+          /* Fermeture de fin d'année (demande de Thierry, 18/12/2026) : remplace l'appel « urgence » jusqu'au 03/01/2027 inclus. */
+          <div className="w-full max-w-7xl mx-auto px-2 sm:px-6 lg:px-8 flex flex-row items-center justify-center gap-2 sm:gap-3 text-center min-w-0">
+            <div className="text-center truncate min-w-0">
+              <span className="sm:hidden">Fermé jusqu'au 3 janvier inclus, reprise le 4</span>
+              <span className="hidden sm:inline lg:hidden">Fermeture de fin d'année jusqu'au dimanche 3 janvier inclus, reprise le lundi 4 janvier 2027</span>
+              <span className="hidden lg:inline">Fermeture de fin d'année : du vendredi 18 décembre au soir au dimanche 3 janvier inclus. Reprise le lundi 4 janvier 2027.</span>
+            </div>
+            <Link
+              to="/contact"
+              className="bg-primary-foreground text-primary text-[10px] sm:text-xs font-bold px-2 sm:px-3 py-1 rounded hover:bg-primary-foreground/90 transition-colors whitespace-nowrap shrink-0"
+            >
+              <span className="sm:hidden">Écrire</span>
+              <span className="hidden sm:inline">Laisser une demande</span>
+            </Link>
+          </div>
+        ) : (
         <div className="w-full max-w-7xl mx-auto px-2 sm:px-6 lg:px-8 flex flex-row items-center justify-center gap-2 sm:gap-3 text-center min-w-0">
           <div className="text-center truncate min-w-0">
             <span className="hidden sm:inline">⚡ Urgence infiltration ? Appelez le </span>
@@ -77,6 +95,7 @@ const Navbar = () => {
             <span className="hidden sm:inline">Je prends rendez-vous</span>
           </Link>
         </div>
+        )}
       </div>
 
       <nav className={`fixed top-8 left-0 right-0 z-40 transition-all duration-300 ${navBg}`}>

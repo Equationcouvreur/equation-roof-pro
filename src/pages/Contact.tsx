@@ -3,6 +3,7 @@ import { useSearchParams } from "react-router-dom";
 import { Phone, Mail, MapPin, Clock, Loader2 } from "lucide-react";
 import { toast } from "sonner";
 import PageHero from "@/components/PageHero";
+import { fermetureActive, TEXTE_FERMETURE } from "@/lib/fermeture";
 import Breadcrumbs from "@/components/Breadcrumbs";
 import ScrollReveal from "@/components/ScrollReveal";
 import SEO from "@/components/SEO";
@@ -68,10 +69,21 @@ const ContactPage = () => {
         path="/contact"
         breadcrumbs={PAGE_SEO.contact.breadcrumbs}
       />
-      <PageHero title="Contact & Devis Gratuit" subtitle="Réponse sous 48h — Intervention dans tout le Puy-de-Dôme" />
+      <PageHero
+        title="Contact & Devis Gratuit"
+        subtitle={fermetureActive()
+          ? "Fermeture de fin d'année jusqu'au dimanche 3 janvier inclus : réponse dès le lundi 4 janvier 2027"
+          : "Réponse sous 48h — Intervention dans tout le Puy-de-Dôme"}
+      />
       <Breadcrumbs items={[{ label: "Contact" }]} />
 
       <section className="container-main section-padding">
+        {fermetureActive() && (
+          /* Fermeture de fin d'année : texte de Thierry (WhatsApp du 18/12/2026), visible jusqu'au 03/01/2027 inclus. */
+          <div role="note" className="mb-10 rounded-lg border-2 border-primary bg-primary/5 p-5 font-body text-foreground">
+            <p className="leading-relaxed">{TEXTE_FERMETURE}</p>
+          </div>
+        )}
         <div className="grid lg:grid-cols-5 gap-12">
           <div className="lg:col-span-3">
             <ScrollReveal>
